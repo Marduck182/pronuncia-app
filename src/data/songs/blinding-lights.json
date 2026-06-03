@@ -1,0 +1,29 @@
+{
+  "id": "blinding-lights",
+  "title": "Blinding Lights",
+  "artist": "The Weeknd",
+  "youtubeId": "4NRXx6U8ABQ",
+  "lyrics": [
+    { "start": 26.5, "end": 30.0, "text": "I've been trying to call", "phonetic": "aiv bin traing tu kol" },
+    { "start": 30.0, "end": 33.5, "text": "I've been on my own for long enough", "phonetic": "aiv bin on mai oun for long inaf" },
+    { "start": 33.5, "end": 37.0, "text": "Maybe you can show me how to love, maybe", "phonetic": "meibi yu kan shou mi jau tu lav, meibi" },
+    { "start": 37.0, "end": 40.5, "text": "I'm going through withdrawals", "phonetic": "aim gouing thru widrodols" },
+    { "start": 40.5, "end": 44.0, "text": "You don't even have to do too much", "phonetic": "yu dont ivan jav tu du tu mach" },
+    { "start": 44.0, "end": 47.5, "text": "You can turn me on with just a touch, baby", "phonetic": "yu kan tern mi on wid yast a tach, beibi" },
+    { "start": 48.5, "end": 52.0, "text": "I look around and", "phonetic": "ai luk araund and" },
+    { "start": 52.0, "end": 55.5, "text": "Sin City's cold and empty", "phonetic": "sin sitis kould and empti" },
+    { "start": 55.5, "end": 59.0, "text": "No one's around to judge me", "phonetic": "nou uans araund tu yach mi" },
+    { "start": 59.0, "end": 62.5, "text": "I can't see clearly when you're gone", "phonetic": "ai kant si klirli wen yor gon" },
+    { "start": 62.5, "end": 66.0, "text": "I said, ooh, I'm blinded by the lights", "phonetic": "ai sed, u, aim blainded bai de laits" },
+    { "start": 66.0, "end": 69.5, "text": "No, I can't sleep until I feel your touch", "phonetic": "nou, ai kant slip antil ai fil yor tach" },
+    { "start": 69.5, "end": 73.0, "text": "I said, ooh, I'm drowning in the night", "phonetic": "ai sed, u, aim drouning in de nait" },
+    { "start": 73.0, "end": 76.5, "text": "Oh, when I'm like this, you're the one I trust", "phonetic": "ou, wen aim laik dis, yor de uan ai trast" },
+    { "start": 76.5, "end": 82.0, "text": "I'm running out of time", "phonetic": "aim raning aut of taim" },
+    { "start": 82.0, "end": 86.0, "text": "'Cause I can see the sun light up the sky", "phonetic": "kos ai kan si de san lait ap de skai" },
+    { "start": 86.0, "end": 89.5, "text": "So I hit the road in overdrive, baby", "phonetic": "sou ai jit de roud in ouverdriv, beibi" },
+    { "start": 103.0, "end": 106.5, "text": "I said, ooh, I'm blinded by the lights", "phonetic": "ai sed, u, aim blainded bai de laits" },
+    { "start": 106.5, "end": 110.0, "text": "No, I can't sleep until I feel your touch", "phonetic": "nou, ai kant slip antil ai fil yor tach" },
+    { "start": 110.0, "end": 113.5, "text": "I said, ooh, I'm drowning in the night", "phonetic": "ai sed, u, aim drouning in de nait" },
+    { "start": 113.5, "end": 117.0, "text": "Oh, when I'm like this, you're the one I trust", "phonetic": "ou, wen aim laik dis, yor de uan ai trast" }
+  ]
+}
