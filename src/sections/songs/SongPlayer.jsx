@@ -34,15 +34,12 @@ export default function SongPlayer() {
   const { isReady, isPlaying, currentTime, duration, playerError, seekTo, togglePlay } =
     useYouTubePlayer(YT_CONTAINER_ID, song?.youtubeId)
 
-  // Show help modal on player error or 12s timeout without loading
+  // Show help modal only when YouTube reports an actual error
   useEffect(() => {
-    setShowYtHelp(false)
-    if (!song?.youtubeId) return
-    if (playerError !== null) { setShowYtHelp(true); return }
-    const t = setTimeout(() => { if (!isReady) setShowYtHelp(true) }, 12000)
-    return () => clearTimeout(t)
-  }, [song?.youtubeId, playerError]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (playerError !== null) setShowYtHelp(true)
+  }, [playerError])
 
+  // Hide modal as soon as the player loads successfully
   useEffect(() => {
     if (isReady) setShowYtHelp(false)
   }, [isReady])
