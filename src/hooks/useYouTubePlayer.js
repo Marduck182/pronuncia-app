@@ -24,10 +24,11 @@ function loadAPI() {
 export function useYouTubePlayer(containerId, videoId) {
   const playerRef   = useRef(null)
   const intervalRef = useRef(null)
-  const [isReady,    setIsReady]    = useState(false)
-  const [isPlaying,  setIsPlaying]  = useState(false)
+  const [isReady,     setIsReady]     = useState(false)
+  const [isPlaying,   setIsPlaying]   = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
-  const [duration,   setDuration]   = useState(0)
+  const [duration,    setDuration]    = useState(0)
+  const [playerError, setPlayerError] = useState(null)
 
   useEffect(() => {
     if (!videoId || !containerId) return
@@ -50,8 +51,12 @@ export function useYouTubePlayer(containerId, videoId) {
           onReady() {
             if (cancelled) return
             setIsReady(true)
+            setPlayerError(null)
             const d = playerRef.current?.getDuration?.()
             if (d) setDuration(d)
+          },
+          onError(e) {
+            if (!cancelled) setPlayerError(e.data)
           },
           onStateChange(e) {
             if (cancelled) return
@@ -92,6 +97,7 @@ export function useYouTubePlayer(containerId, videoId) {
       setIsPlaying(false)
       setCurrentTime(0)
       setDuration(0)
+      setPlayerError(null)
     }
   }, [containerId, videoId])
 
@@ -107,5 +113,5 @@ export function useYouTubePlayer(containerId, videoId) {
     }
   }, [])
 
-  return { isReady, isPlaying, currentTime, duration, seekTo, togglePlay }
+  return { isReady, isPlaying, currentTime, duration, playerError, seekTo, togglePlay }
 }

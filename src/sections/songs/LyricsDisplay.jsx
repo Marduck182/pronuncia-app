@@ -20,9 +20,9 @@ export default function LyricsDisplay({ lines, activeIndex, showPhonetic, onLine
   return (
     <div style={{ padding: '6px 0 40px' }}>
       {lines.map((line, i) => {
-        const isActive  = i === activeIndex
-        const isPast    = i < activeIndex
-        const isFuture  = i > activeIndex
+        const isActive = i === activeIndex
+        const isPast   = i < activeIndex
+        const isChoir  = line.text.trim().startsWith('(') && line.text.trim().endsWith(')')
 
         return (
           <div
@@ -31,38 +31,41 @@ export default function LyricsDisplay({ lines, activeIndex, showPhonetic, onLine
             onClick={() => onLineClick(i)}
             className="pressable"
             style={{
-              padding: isActive ? '13px 16px 12px' : '7px 16px',
+              padding: isActive && !isChoir ? '13px 20px 12px' : '5px 20px',
               margin: '1px 0',
-              borderLeft: `3px solid ${isActive ? '#6366f1' : 'transparent'}`,
-              borderRadius: '0 14px 14px 0',
-              backgroundColor: isActive ? 'rgba(99,102,241,0.09)' : 'transparent',
-              // Emil: specify exact properties — never transition: all
-              transition: `background-color ${DURATION} ease, border-color ${DURATION} ease, padding ${DURATION} ${EASE}`,
+              borderRadius: '14px',
+              backgroundColor: isActive ? `rgba(99,102,241,${isChoir ? '0.05' : '0.09'})` : 'transparent',
+              textAlign: 'center',
+              transition: `background-color ${DURATION} ease, padding ${DURATION} ${EASE}`,
             }}
           >
             <p
               style={{
                 margin: 0,
-                lineHeight: 1.45,
-                fontSize: isActive ? '1.22rem' : '0.88rem',
-                fontWeight: isActive ? 700 : 400,
-                // Active = spotlight. Past = faded. Future = shadow.
-                color: isActive ? '#ffffff' : isPast ? '#2e3250' : '#202335',
-                letterSpacing: isActive ? '-0.015em' : 'normal',
+                lineHeight: 1.4,
+                // Choir lines: always smaller, italic, muted — even when active
+                fontSize: isChoir
+                  ? (isActive ? '0.82rem' : '0.72rem')
+                  : (isActive ? '1.22rem' : '0.88rem'),
+                fontWeight: isActive && !isChoir ? 700 : 400,
+                fontStyle: isChoir ? 'italic' : 'normal',
+                color: isChoir
+                  ? (isActive ? '#64748b' : '#161826')
+                  : (isActive ? '#ffffff' : isPast ? '#2e3250' : '#202335'),
+                letterSpacing: isActive && !isChoir ? '-0.015em' : 'normal',
                 transition: `color ${DURATION} ${EASE}, font-size ${DURATION} ${EASE}`,
               }}
             >
               {line.text}
             </p>
 
-            {showPhonetic && line.phonetic && (
+            {showPhonetic && line.phonetic && !isChoir && (
               <p
                 style={{
                   margin: '4px 0 0',
                   fontSize: isActive ? '0.82rem' : '0.76rem',
                   fontStyle: 'italic',
                   letterSpacing: '0.025em',
-                  // Active: visible violet. Inactive: near-invisible — reveals on activation.
                   color: isActive ? '#8b7fe8' : '#161826',
                   transition: `color ${DURATION} ${EASE}`,
                 }}

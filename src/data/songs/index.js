@@ -1,8 +1,6 @@
-import famousLastWords from './famous-last-word.json'
-
 const STORAGE_KEY = 'pronuncia_custom_songs'
 
-export const builtinSongs = [famousLastWords]
+export const builtinSongs = []
 
 export function getCustomSongs() {
   try {
@@ -26,11 +24,16 @@ export function deleteCustomSong(id) {
 }
 
 export function getAllSongs() {
-  return [...builtinSongs, ...getCustomSongs()]
+  const custom = getCustomSongs()
+  const customIds = new Set(custom.map((s) => s.id))
+  // Custom overrides builtin (e.g. builtin song with recorded timestamps)
+  return [...builtinSongs.filter((s) => !customIds.has(s.id)), ...custom]
 }
 
 export function getSongById(id) {
-  return getAllSongs().find((s) => s.id === id) ?? null
+  // Custom takes priority so recorded timestamps override the builtin version
+  const custom = getCustomSongs().find((s) => s.id === id)
+  return custom ?? builtinSongs.find((s) => s.id === id) ?? null
 }
 
 export function isBuiltin(id) {
